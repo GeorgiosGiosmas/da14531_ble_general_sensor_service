@@ -82,7 +82,7 @@
 /* The ECDH keys are always created after a pairing request. If the legacy pairing is to be used, it is         */
 /* recommended to undefine the macro in order to reduce the RAM footprint.                                      */
 /****************************************************************************************************************/
-#undef CFG_ENABLE_SMP_SECURE
+#define CFG_ENABLE_SMP_SECURE
 
 /****************************************************************************************************************/
 /* Uses ChaCha20 random number generator instead of the C standard library random number generator.             */
@@ -93,7 +93,7 @@
 /* Custom heap sizes                                                                                            */
 /****************************************************************************************************************/
 #define DB_HEAP_SZ 								 (2300)
-// #define ENV_HEAP_SZ             4928
+#define ENV_HEAP_SZ             	 (2000)
 // #define MSG_HEAP_SZ             6880
 // #define NON_RET_HEAP_SZ         2048
 

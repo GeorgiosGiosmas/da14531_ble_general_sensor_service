@@ -89,6 +89,5 @@
   ..\..\..\..\..\sdk\ble_stack\host\att\attc\attc.h \
   ..\..\..\..\..\sdk\app_modules\api\app_suotar_task.h \
   ..\..\..\..\..\sdk\ble_stack\profiles\suota\suotar\api\suotar_task.h \
-  ..\..\..\..\..\sdk\app_modules\api\app_adv_data.h \
-  ..\..\..\..\..\sdk\platform\core_modules\arch_console\arch_console.h \
-  ..\..\..\..\..\sdk\platform\driver\uart\uart.h
+  ..\..\..\..\..\sdk\app_modules\api\app_security.h \
+  ..\..\..\..\..\sdk\app_modules\api\app_adv_data.h

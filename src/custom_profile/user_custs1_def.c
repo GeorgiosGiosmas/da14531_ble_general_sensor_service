@@ -169,7 +169,7 @@ const struct attm_desc_128 custs1_att_db[CUSTS1_IDX_NB] =
 
     // Temperature Characteristic Value
     [SVC2_IDX_TEMPERATURE_VAL]           		 = {SVC2_TEMP_VAL_UUID_128, ATT_UUID_128_LEN, PERM(NTF, ENABLE)|
-																								PERM(RD, ENABLE), DEF_SVC2_TEMPERATURE_VAL_CHAR_LEN, 0, NULL},
+																								PERM(RD, UNAUTH), DEF_SVC2_TEMPERATURE_VAL_CHAR_LEN, 0, NULL},
 		
 		// Temperature Characteristic Configuration Descriptor
     [SVC2_IDX_TEMPERATURE_NTF_CFG]       		 = {(uint8_t*)&att_desc_cfg, ATT_UUID_16_LEN, PERM(RD, ENABLE) | PERM(WR, ENABLE) | PERM(WRITE_REQ, ENABLE),

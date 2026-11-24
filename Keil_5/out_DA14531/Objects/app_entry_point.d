@@ -89,6 +89,7 @@
   ..\..\..\..\..\sdk\ble_stack\host\att\attc\attc.h \
   ..\..\..\..\..\sdk\app_modules\api\app_suotar_task.h \
   ..\..\..\..\..\sdk\ble_stack\profiles\suota\suotar\api\suotar_task.h \
+  ..\..\..\..\..\sdk\app_modules\api\app_security.h \
   ..\..\..\..\..\sdk\app_modules\api\app_adv_data.h \
   ..\..\..\..\..\sdk\app_modules\api\app_api.h \
   ..\..\..\..\..\sdk\app_modules\api\app_task.h \
@@ -106,9 +107,13 @@
   ..\..\..\..\..\sdk\ble_stack\ea\api\ea.h \
   ..\src\config\user_callback_config.h \
   ..\..\..\..\..\sdk\app_modules\api\app_prf_types.h \
+  ..\..\..\..\..\sdk\app_modules\api\app_bond_db.h \
+  ..\src\config\user_periph_setup.h \
+  ..\..\..\..\..\sdk\platform\driver\uart\uart.h \
   ..\src\ble_general_sensor_service.h \
   ..\..\..\..\..\sdk\platform\core_modules\arch_console\arch_console.h \
   ..\src\config\user_modules_config.h \
+  ..\..\..\..\..\sdk\app_modules\api\app_security_task.h \
   ..\..\..\..\..\sdk\app_modules\api\app_customs_task.h \
   ..\..\..\..\..\sdk\ble_stack\profiles\custom\custs\api\custs1_task.h \
   ..\..\..\..\..\sdk\ble_stack\host\att\attm\attm_db_128.h \

@@ -89,4 +89,10 @@
   ..\..\..\..\..\sdk\ble_stack\host\att\attc\attc.h \
   ..\..\..\..\..\sdk\app_modules\api\app_suotar_task.h \
   ..\..\..\..\..\sdk\ble_stack\profiles\suota\suotar\api\suotar_task.h \
-  ..\..\..\..\..\sdk\app_modules\api\app_adv_data.h
+  ..\..\..\..\..\sdk\app_modules\api\app_security.h \
+  ..\..\..\..\..\sdk\app_modules\api\app_adv_data.h \
+  ..\..\..\..\..\sdk\platform\core_modules\rwip\api\rwip.h \
+  ..\..\..\..\..\sdk\app_modules\api\app_bond_db.h \
+  ..\src\config\user_periph_setup.h \
+  ..\..\..\..\..\sdk\platform\driver\uart\uart.h \
+  ..\..\..\..\..\sdk\app_modules\api\app_easy_storage.h

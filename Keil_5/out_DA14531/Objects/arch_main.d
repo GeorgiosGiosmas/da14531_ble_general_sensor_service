@@ -89,6 +89,7 @@
   ..\..\..\..\..\sdk\ble_stack\host\att\attc\attc.h \
   ..\..\..\..\..\sdk\app_modules\api\app_suotar_task.h \
   ..\..\..\..\..\sdk\ble_stack\profiles\suota\suotar\api\suotar_task.h \
+  ..\..\..\..\..\sdk\app_modules\api\app_security.h \
   ..\..\..\..\..\sdk\app_modules\api\app_adv_data.h \
   ..\..\..\..\..\sdk\platform\arch\boot\boot.h \
   ..\..\..\..\..\sdk\platform\core_modules\rwip\api\rwip.h \
@@ -131,6 +132,7 @@
   ..\..\..\..\..\sdk\app_modules\api\app_entry_point.h \
   ..\..\..\..\..\sdk\app_modules\api\app_prf_perm_types.h \
   ..\..\..\..\..\sdk\app_modules\api\app_prf_types.h \
+  ..\..\..\..\..\sdk\app_modules\api\app_bond_db.h \
   ..\src\ble_general_sensor_service.h \
   ..\..\..\..\..\sdk\app_modules\api\app_task.h \
   ..\..\..\..\..\sdk\platform\arch\main\arch_ram.h \

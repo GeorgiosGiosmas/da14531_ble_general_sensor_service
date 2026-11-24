@@ -63,6 +63,10 @@
 #include "app_suotar.h"
 #include "custom_common.h"
 #endif
+#include "app_prf_perm_types.h"
+#include "app_easy_security.h"
+#include "app_security.h"
+#include "app_easy_storage.h"
 
 extern const i2c_cfg_t i2c_cfg_ADXL345;
 extern const i2c_cfg_t i2c_cfg_MCP9808;
@@ -556,6 +560,15 @@ void user_app_disconnect(struct gapc_disconnect_ind const *param)
 		
     // Restart Advertising
     user_app_adv_start();
+}
+
+void user_app_on_set_dev_config_complete( void )
+{
+#if (BLE_APP_SEC)
+    // Set service security requirements prior the database creation
+    app_set_prf_srv_perm(TASK_ID_CUSTS1, APP_CUSTS1_SEC_REQ);
+#endif // BLE_APP_SEC
+    default_app_on_set_dev_config_complete();
 }
 
 #include "user_version.h"

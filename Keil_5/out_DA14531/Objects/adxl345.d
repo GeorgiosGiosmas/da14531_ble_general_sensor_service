@@ -88,6 +88,7 @@
   ..\..\..\..\..\sdk\ble_stack\host\att\attc\attc.h \
   ..\..\..\..\..\sdk\app_modules\api\app_suotar_task.h \
   ..\..\..\..\..\sdk\ble_stack\profiles\suota\suotar\api\suotar_task.h \
+  ..\..\..\..\..\sdk\app_modules\api\app_security.h \
   ..\..\..\..\..\sdk\app_modules\api\app_adv_data.h ..\src\ADXL345.h \
   ..\src\ble_general_sensor_service.h \
   ..\..\..\..\..\sdk\app_modules\api\app_task.h \

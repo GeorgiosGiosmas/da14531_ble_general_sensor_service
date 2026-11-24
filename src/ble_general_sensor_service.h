@@ -132,6 +132,13 @@ void user_app_on_db_init_complete(void);
 
 /**
  ****************************************************************************************
+ * @brief User function called on database initialization completion event.
+ ****************************************************************************************
+ */
+void user_app_on_set_dev_config_complete(void);
+
+/**
+ ****************************************************************************************
  * @brief Connection function.
  * @param[in] connection_idx Connection Id index
  * @param[in] param Pointer to GAPC_CONNECTION_REQ_IND message

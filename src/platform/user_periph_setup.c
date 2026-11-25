@@ -239,11 +239,11 @@ void periph_init(void)
     uart_initialize(UART2, &uart_cfg);
 #endif
 
-		//if(on_going_SUOTA_update)
-		//{
+		if(on_going_SUOTA_update)
+		{
 				spi_flash_configure_env(&spi_flash_cfg);
 				spi_initialize(&spi_cfg);
-		//}
+		}
 
     // Set pad functionality
     set_pad_functions();

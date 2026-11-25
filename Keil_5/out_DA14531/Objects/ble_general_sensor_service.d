@@ -106,4 +106,4 @@
   ..\..\..\..\..\sdk\app_modules\api\app_prf_perm_types.h \
   ..\..\..\..\..\sdk\app_modules\api\app_easy_security.h \
   ..\..\..\..\..\sdk\app_modules\api\app_easy_storage.h \
-  ..\src\user_version.h
+  ..\..\..\..\..\sdk\app_modules\api\app_bond_db.h ..\src\user_version.h

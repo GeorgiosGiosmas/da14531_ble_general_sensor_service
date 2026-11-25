@@ -63,10 +63,13 @@
 #include "app_suotar.h"
 #include "custom_common.h"
 #endif
+#if (BLE_APP_SEC)
 #include "app_prf_perm_types.h"
 #include "app_easy_security.h"
 #include "app_security.h"
 #include "app_easy_storage.h"
+#include "app_bond_db.h"
+#endif
 
 extern const i2c_cfg_t i2c_cfg_ADXL345;
 extern const i2c_cfg_t i2c_cfg_MCP9808;
@@ -105,6 +108,7 @@ uint8_t stored_adv_data_len                     __SECTION_ZERO("retention_mem_ar
 uint8_t stored_scan_rsp_data_len                __SECTION_ZERO("retention_mem_area0"); //@RETENTION MEMORY
 uint8_t stored_adv_data[ADV_DATA_LEN]           __SECTION_ZERO("retention_mem_area0"); //@RETENTION MEMORY
 uint8_t stored_scan_rsp_data[SCAN_RSP_DATA_LEN] __SECTION_ZERO("retention_mem_area0"); //@RETENTION MEMORY
+uint8_t on_going_SUOTA_update                   __SECTION_ZERO("retention_mem_area0"); //@RETENTION MEMORY
 extern timer_hnd adxl345_initiate_timer;      			  
 extern timer_hnd mcp9808_initiate_timer;  
 extern timer_hnd adxl345_capture_timer;      			  
@@ -602,6 +606,29 @@ void user_app_on_db_init_complete(void)
     default_app_on_db_init_complete();
 }
 
+void user_app_bdb_init()
+{
+		spi_flash_configure_env(&spi_flash_cfg);
+		spi_initialize(&spi_cfg);
+	
+		default_app_bdb_init();
+}
+
+void user_app_bdb_add_entry(struct app_sec_bond_data_env_tag *data)
+{
+		spi_flash_configure_env(&spi_flash_cfg);
+		spi_initialize(&spi_cfg);
+	
+		default_app_bdb_add_entry(data);
+}
+
+bool user_app_bdb_erase(void)
+{
+		spi_flash_configure_env(&spi_flash_cfg);
+		spi_initialize(&spi_cfg);
+	
+		return default_app_bdb_erase();
+}
 
 void user_catch_rest_hndl(ke_msg_id_t const msgid,
                           void const *param,

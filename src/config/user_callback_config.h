@@ -104,15 +104,15 @@ static const struct app_callbacks user_app_callbacks = {
 
 #if (BLE_APP_SEC)
 static const struct app_bond_db_callbacks user_app_bond_db_callbacks = {
-    .app_bdb_init                       = default_app_bdb_init,
+    .app_bdb_init                       = user_app_bdb_init,
     .app_bdb_get_size                   = default_app_bdb_get_size,
-    .app_bdb_add_entry                  = default_app_bdb_add_entry,
+    .app_bdb_add_entry                  = user_app_bdb_add_entry,
     .app_bdb_remove_entry               = NULL,
     .app_bdb_search_entry               = default_app_bdb_search_entry,
     .app_bdb_get_number_of_stored_irks  = default_app_bdb_get_number_of_stored_irks,
     .app_bdb_get_stored_irks            = default_app_bdb_get_stored_irks,
     .app_bdb_get_device_info_from_slot  = default_app_bdb_get_device_info_from_slot,
-    .app_bdb_erase                      = default_app_bdb_erase,
+    .app_bdb_erase                      = user_app_bdb_erase,
 };
 #endif // (BLE_APP_SEC)
 

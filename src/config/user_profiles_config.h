@@ -58,7 +58,6 @@
 #define CFG_PRF_DISS
 #define CFG_PRF_CUST1
 #define CFG_PRF_SUOTAR
-//#define CFG_PRF_BASS
 
 /***************************************************************************************/
 /* Profile application configuration section                                           */
@@ -168,7 +167,7 @@
  * Select only one option.
  ************************************************************
  */
-#define APP_CUSTS1_SEC_REQ  SRV_PERM_UNAUTH
+#define APP_CUSTS1_SEC_REQ  SRV_PERM_ENABLE
 
 /// @} APP_CONFIG
 

@@ -241,6 +241,9 @@ void periph_init(void)
 
 		if(on_going_SUOTA_update)
 		{
+				// Disable HW Reset functionality of P0_0
+				GPIO_Disable_HW_Reset();
+			
 				spi_flash_configure_env(&spi_flash_cfg);
 				spi_initialize(&spi_cfg);
 		}

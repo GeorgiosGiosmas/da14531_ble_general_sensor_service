@@ -52,6 +52,7 @@
 #include "user_custs1_def.h"
 #include "co_bt.h"
 #include "app.h"
+#include "custom_common.h"
 #if defined(CFG_PRINTF)
 #include "arch_console.h"
 #endif
@@ -61,7 +62,6 @@
 #include "user_periph_setup.h"
 #if defined(CFG_PRF_SUOTAR)
 #include "app_suotar.h"
-#include "custom_common.h"
 #endif
 #if (BLE_APP_SEC)
 #include "app_prf_perm_types.h"
@@ -69,6 +69,9 @@
 #include "app_security.h"
 #include "app_easy_storage.h"
 #include "app_bond_db.h"
+#endif
+#if (SECURE_DATA_STORAGE)
+#include "app_easy_crypto.h"
 #endif
 
 extern const i2c_cfg_t i2c_cfg_ADXL345;
@@ -386,11 +389,6 @@ void user_app_init(void)
 {
     app_param_update_request_timer_used = EASY_TIMER_INVALID_TIMER;
 
-#if defined(CFG_SPI_FLASH_ENABLE)
-		// Make sure the flash is put to sleep when booting
-    boot_flash_init_power_down();
-#endif
-
     // Initialize Manufacturer Specific Data
     mnf_data_init();
 
@@ -409,6 +407,22 @@ void user_app_init(void)
 #if defined(CFG_PRINTF)
 		arch_puts("App Initialized\r\n");
 #endif
+
+#if (SECURE_DATA_STORAGE)
+    // Enable the aes enviroment
+    app_easy_aes_crypto_init();
+#endif
+
+#if (BLE_APP_SEC)
+    // Fetch bond data from the external memory
+    app_easy_security_bdb_init();
+#endif // (BLE_APP_SEC)
+
+#if defined(CFG_SPI_FLASH_ENABLE)
+		// Make sure the flash is put to sleep when booting
+    boot_flash_init_power_down();
+#endif
+
 }
 
 void user_app_adv_start(void)
@@ -606,29 +620,53 @@ void user_app_on_db_init_complete(void)
     default_app_on_db_init_complete();
 }
 
+#if (BLE_APP_SEC)
 void user_app_bdb_init()
 {
+#if defined(CFG_SPI_FLASH_ENABLE)
+		// Disable HW Reset functionality of P0_0
+		GPIO_Disable_HW_Reset();
+		
 		spi_flash_configure_env(&spi_flash_cfg);
 		spi_initialize(&spi_cfg);
+#else
+		// EEPROM Initialization
+#endif
 	
 		default_app_bdb_init();
 }
 
 void user_app_bdb_add_entry(struct app_sec_bond_data_env_tag *data)
 {
+#if defined(CFG_SPI_FLASH_ENABLE)
+		// Disable HW Reset functionality of P0_0
+		GPIO_Disable_HW_Reset();
+		
 		spi_flash_configure_env(&spi_flash_cfg);
 		spi_initialize(&spi_cfg);
-	
+#else
+		// EEPROM Initialization
+#endif
+		
 		default_app_bdb_add_entry(data);
 }
 
 bool user_app_bdb_erase(void)
 {
+	
+#if defined(CFG_SPI_FLASH_ENABLE)
+		// Disable HW Reset functionality of P0_0
+		GPIO_Disable_HW_Reset();
+		
 		spi_flash_configure_env(&spi_flash_cfg);
 		spi_initialize(&spi_cfg);
+#else
+		// EEPROM Initialization
+#endif
 	
 		return default_app_bdb_erase();
 }
+#endif // BLE_APP_SEC
 
 void user_catch_rest_hndl(ke_msg_id_t const msgid,
                           void const *param,

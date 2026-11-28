@@ -92,7 +92,7 @@
 /****************************************************************************************************************/
 /* Custom heap sizes                                                                                            */
 /****************************************************************************************************************/
-#define DB_HEAP_SZ 								 (2300)
+#define DB_HEAP_SZ 								 (2500)
 #define ENV_HEAP_SZ             	 (2000)
 // #define MSG_HEAP_SZ             6880
 // #define NON_RET_HEAP_SZ         2048
@@ -195,7 +195,7 @@
 /* Maximum retention memory in bytes. The base address of the retention data is calculated from the selected    */
 /* size.                                                                                                        */
 /****************************************************************************************************************/
-#define CFG_RET_DATA_SIZE    (2200)
+#define CFG_RET_DATA_SIZE    (2500)
 
 /****************************************************************************************************************/
 /* Maximum uninitialized retained data required by the application.                                             */

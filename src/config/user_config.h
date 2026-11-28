@@ -70,8 +70,11 @@
  * Select only one option for privacy / addressing configuration.
  **************************************************************************
  */
+#if (BLE_APP_SEC)
 #define USER_CFG_ADDRESS_MODE       APP_CFG_CNTL_PRIV_RPA_RAND
-
+#else
+#define USER_CFG_ADDRESS_MODE				APP_CFG_ADDR_PUB
+#endif
 /*************************************************************************
  * Controller Privacy Mode:
  * - APP_CFG_CNTL_PRIV_MODE_NETWORK Controler Privacy Network mode (default)
@@ -82,6 +85,7 @@
  */
 #define USER_CFG_CNTL_PRIV_MODE     APP_CFG_CNTL_PRIV_MODE_NETWORK
 
+#if (BLE_APP_SEC)
 /*
  ****************************************************************************************
  *
@@ -176,7 +180,7 @@
  **************************************************************************************
  */
 #define USER_CFG_FEAT_RESP_KDIST (GAP_KDIST_ENCKEY | GAP_KDIST_IDKEY | GAP_KDIST_SIGNKEY)
-
+#endif // BLE_APP_SECURITY
 /*
  * VARIABLES
  ****************************************************************************************

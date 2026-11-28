@@ -199,6 +199,7 @@ void user_catch_rest_hndl(ke_msg_id_t const msgid,
                           ke_task_id_t const src_id);
 													
 
+#if (BLE_APP_SEC)
 /**
  ****************************************************************************************
  * @brief Bond Storage related user callbacks.
@@ -208,7 +209,8 @@ void user_app_bdb_init(void);
 													
 void user_app_bdb_add_entry(struct app_sec_bond_data_env_tag *data);				
 
-bool user_app_bdb_erase(void);													
+bool user_app_bdb_erase(void);		
+#endif // BLE_APP_SEC													
 													
 /// @} APP
 

@@ -115,7 +115,7 @@ const struct attm_desc_128 custs1_att_db[CUSTS1_IDX_NB] =
 																								0, 0, NULL},
 
     // Control Point 1 Characteristic Value
-    [SVC1_IDX_CONTROL_POINT_1_VAL]       		 = {SVC1_CTRL_POINT_1_UUID_128, ATT_UUID_128_LEN, PERM(RD, ENABLE) | PERM(WR, ENABLE) | PERM(WRITE_REQ, ENABLE),
+    [SVC1_IDX_CONTROL_POINT_1_VAL]       		 = {SVC1_CTRL_POINT_1_UUID_128, ATT_UUID_128_LEN, PERM(RD, UNAUTH) | PERM(WR, UNAUTH) | PERM(WRITE_REQ, ENABLE),
 																								DEF_SVC1_CTRL_POINT_1_CHAR_LEN, 0, NULL},
 
     // Control Point 1 Characteristic User Description
@@ -129,7 +129,7 @@ const struct attm_desc_128 custs1_att_db[CUSTS1_IDX_NB] =
 
     // Accelerometer Characteristic Value
     [SVC1_IDX_ACCELEROMETER_VAL]           	 = {SVC1_ACC_DATA_UUID_128, ATT_UUID_128_LEN, PERM(NTF, ENABLE)|
-																								PERM(RD, ENABLE), DEF_SVC1_ACC_DATA_CHAR_LEN, 0, NULL},
+																								PERM(RD, UNAUTH), DEF_SVC1_ACC_DATA_CHAR_LEN, 0, NULL},
 		
 		// Accelerometer Characteristic Configuration Descriptor
     [SVC1_IDX_ACCELEROMETER_NTF_CFG]       	 = {(uint8_t*)&att_desc_cfg, ATT_UUID_16_LEN, PERM(RD, ENABLE) | PERM(WR, ENABLE) | PERM(WRITE_REQ, ENABLE),
@@ -155,7 +155,7 @@ const struct attm_desc_128 custs1_att_db[CUSTS1_IDX_NB] =
 																								0, 0, NULL},
 
     // Control Point 2 Characteristic Value
-    [SVC2_IDX_CONTROL_POINT_2_VAL]       		 = {SVC2_CTRL_POINT_2_UUID_128, ATT_UUID_128_LEN, PERM(RD, ENABLE) | PERM(WR, ENABLE) | PERM(WRITE_REQ, ENABLE),
+    [SVC2_IDX_CONTROL_POINT_2_VAL]       		 = {SVC2_CTRL_POINT_2_UUID_128, ATT_UUID_128_LEN, PERM(RD, UNAUTH) | PERM(WR, UNAUTH) | PERM(WRITE_REQ, ENABLE),
 																								DEF_SVC2_CTRL_POINT_2_CHAR_LEN, 0, NULL},
 
     // Control Point 2 Characteristic User Description
@@ -186,7 +186,7 @@ const struct attm_desc_128 custs1_att_db[CUSTS1_IDX_NB] =
 																								(uint8_t *) DEF_SVC2_TEMPERATURE_VAL_USER_DESC},
 																						
 		/*************************
-     * Service 2 configuration
+     * Service 3 configuration
      *************************
      */
 																								

@@ -585,6 +585,7 @@ void user_app_on_set_dev_config_complete( void )
 #if (BLE_APP_SEC)
     // Set service security requirements prior the database creation
     app_set_prf_srv_perm(TASK_ID_CUSTS1, APP_CUSTS1_SEC_REQ);
+	  app_set_prf_srv_perm(TASK_ID_SUOTAR, APP_SUOTA_SEC_REQ);
 #endif // BLE_APP_SEC
     default_app_on_set_dev_config_complete();
 }
@@ -634,6 +635,12 @@ void user_app_bdb_init()
 #endif
 	
 		default_app_bdb_init();
+	
+#if defined(CFG_SPI_FLASH_ENABLE)
+		// Make sure the flash is put to sleep when booting
+    boot_flash_init_power_down();
+#endif
+	
 }
 
 void user_app_bdb_add_entry(struct app_sec_bond_data_env_tag *data)
@@ -649,6 +656,12 @@ void user_app_bdb_add_entry(struct app_sec_bond_data_env_tag *data)
 #endif
 		
 		default_app_bdb_add_entry(data);
+	
+#if defined(CFG_SPI_FLASH_ENABLE)
+		// Make sure the flash is put to sleep when booting
+    boot_flash_init_power_down();
+#endif
+	
 }
 
 bool user_app_bdb_erase(void)
@@ -664,7 +677,15 @@ bool user_app_bdb_erase(void)
 		// EEPROM Initialization
 #endif
 	
-		return default_app_bdb_erase();
+		bool ret = default_app_bdb_erase();;
+		
+#if defined(CFG_SPI_FLASH_ENABLE)
+		// Make sure the flash is put to sleep when booting
+    boot_flash_init_power_down();
+#endif
+	
+		return ret;
+	
 }
 #endif // BLE_APP_SEC
 

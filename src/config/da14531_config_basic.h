@@ -49,12 +49,20 @@
 /****************************************************************************************************************/
 /* Enables the BLE security functionality in TASK_APP. If not defined BLE security related code is compiled out.*/
 /****************************************************************************************************************/
+#if defined(RELEASE_BUILD)
 #define CFG_APP_SECURITY
+#else
+#undef  CFG_APP_SECURITY
+#endif
 
 /****************************************************************************************************************/
 /* Enables WatchDog timer.                                                                                      */
 /****************************************************************************************************************/
+#if defined(RELEASE_BUILD)
 #define CFG_WDOG
+#else
+#undef CFG_WDOG
+#endif
 
 /****************************************************************************************************************/
 /* Determines maximum concurrent connections supported by application. It configures the heap memory allocated  */
@@ -75,14 +83,23 @@
 /*      -   Enables Debug module and sets code execution in breakpoint in Hardfault and NMI (Watchdog) handlers.*/
 /*          It allows developer to hot attach debugger and get debug information                                */
 /****************************************************************************************************************/
+#if defined(RELEASE_BUILD)
 #undef CFG_DEVELOPMENT_DEBUG
+#else
+#define CFG_DEVELOPMENT_DEBUG
+#endif
 
 /****************************************************************************************************************/
 /* UART Console Print. If CFG_PRINTF is defined, serial interface logging mechanism will be enabled.            */
 /* If CFG_PRINTF_UART2 is defined, then serial interface logging mechanism is implented using UART2, else UART1 */
 /* will be used.                                                                                                */
 /****************************************************************************************************************/
+#if defined(RELEASE_BUILD)
 #undef CFG_PRINTF
+#else
+#define CFG_PRINTF
+#endif
+
 #ifdef CFG_PRINTF
     #define CFG_PRINTF_UART2
 #endif
@@ -120,7 +137,7 @@
 /* Note: The feature is used in the CFG_SPI_FLASH_EXTENSIONS context when the dedicated pin is connected        */
 /* directly to the SPI flash memory voltage input.                                                              */
 /****************************************************************************************************************/
-#define CFG_SPI_FLASH_CAP_SLOW_DISCHARGE
+#undef CFG_SPI_FLASH_CAP_SLOW_DISCHARGE
 
 /****************************************************************************************************************/
 /* The GPIO pin may be directly connected to a capacitor. If the pin status changes abruptly, the GPIO pin may  */
@@ -129,7 +146,7 @@
 /* Note: The feature is used in the CFG_SPI_FLASH_EXTENSIONS context when the dedicated pin is connected        */
 /* directly to the SPI flash memory voltage input.                                                              */
 /****************************************************************************************************************/
-#define CFG_SPI_FLASH_CAP_SLOW_CHARGE
+#undef CFG_SPI_FLASH_CAP_SLOW_CHARGE
 
 /****************************************************************************************************************/
 /* Enables/Disables the DMA Support for the following interfaces:                                               */
@@ -163,16 +180,22 @@
 /****************************************************************************************************************/
 /* Control the secure storage feature                                                                           */
 /****************************************************************************************************************/
+#if defined(RELEASE_BUILD)
 #undef CFG_SECURE_DATA_STORAGE
+#endif
 
 /****************************************************************************************************************/
 /* Use AES API.                                                                                                 */
 /****************************************************************************************************************/
+#if defined(RELEASE_BUILD)
 #undef CFG_USE_AES
+#endif
 
 /****************************************************************************************************************/
 /* Use AES software decryption if CFG_USE_AES is defined.                                                       */
 /****************************************************************************************************************/
+#if defined(RELEASE_BUILD)
 #undef CFG_AES_DECRYPT
+#endif
 
 #endif // _DA14531_CONFIG_BASIC_H_

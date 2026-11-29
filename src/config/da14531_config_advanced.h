@@ -82,7 +82,11 @@
 /* The ECDH keys are always created after a pairing request. If the legacy pairing is to be used, it is         */
 /* recommended to undefine the macro in order to reduce the RAM footprint.                                      */
 /****************************************************************************************************************/
+#if defined(RELEASE_BUILD)
 #define CFG_ENABLE_SMP_SECURE
+#else
+#undef CFG_ENABLE_SMP_SECURE
+#endif
 
 /****************************************************************************************************************/
 /* Uses ChaCha20 random number generator instead of the C standard library random number generator.             */

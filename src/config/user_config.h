@@ -70,7 +70,7 @@
  * Select only one option for privacy / addressing configuration.
  **************************************************************************
  */
-#if (BLE_APP_SEC)
+#if defined(RELEASE_BUILD)
 #define USER_CFG_ADDRESS_MODE       APP_CFG_CNTL_PRIV_RPA_RAND
 #else
 #define USER_CFG_ADDRESS_MODE				APP_CFG_ADDR_PUB
@@ -85,6 +85,7 @@
  */
 #define USER_CFG_CNTL_PRIV_MODE     APP_CFG_CNTL_PRIV_MODE_NETWORK
 
+#if defined(RELEASE_BUILD)
 #if (BLE_APP_SEC)
 /*
  ****************************************************************************************
@@ -181,6 +182,7 @@
  */
 #define USER_CFG_FEAT_RESP_KDIST (GAP_KDIST_ENCKEY | GAP_KDIST_IDKEY | GAP_KDIST_SIGNKEY)
 #endif // BLE_APP_SECURITY
+#endif // RELEASE_BUILD
 /*
  * VARIABLES
  ****************************************************************************************
@@ -278,10 +280,16 @@ static const struct advertise_configuration user_adv_conf = {
  ****************************************************************************************
  */
 /// Advertising data
+#if defined(RELEASE_BUILD)
 #define USER_ADVERTISE_DATA         ("\x05"\
                                     ADV_TYPE_COMPLETE_LIST_16BIT_SERVICE_IDS\
                                     ADV_UUID_DEVICE_INFORMATION_SERVICE\
                                     ADV_UUID_SUOTAR_SERVICE)
+#else
+#define USER_ADVERTISE_DATA         ("\x03"\
+                                    ADV_TYPE_COMPLETE_LIST_16BIT_SERVICE_IDS\
+                                    ADV_UUID_DEVICE_INFORMATION_SERVICE)
+#endif
 
 /// Advertising data length - maximum 28 bytes, 3 bytes are reserved to set
 #define USER_ADVERTISE_DATA_LEN               (sizeof(USER_ADVERTISE_DATA)-1)

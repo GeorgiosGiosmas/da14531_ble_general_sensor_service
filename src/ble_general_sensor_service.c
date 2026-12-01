@@ -277,46 +277,6 @@ static void boot_flash_init_power_down(void)
 #endif // CFG_SPI_FLASH_ENABLE
 
 #if defined(CFG_PRF_SUOTAR)
-static void update_parameters_for_SUOTA()
-{
-		struct gapc_param_update_cmd* cmd = KE_MSG_ALLOC(GAPC_PARAM_UPDATE_CMD,
-                                                     KE_BUILD_ID(TASK_GAPC, app_connection_idx),
-                                                     TASK_APP,
-                                                     gapc_param_update_cmd);
-
-    cmd->operation = GAPC_UPDATE_PARAMS;
-
-		cmd->intv_max = MS_TO_DOUBLESLOTS(10);
-		cmd->intv_min = MS_TO_DOUBLESLOTS(10);
-		cmd->latency = 0;
-		cmd->time_out = MS_TO_TIMERUNITS(1250);
-		cmd->ce_len_min = MS_TO_DOUBLESLOTS(0);
-		cmd->ce_len_max = MS_TO_DOUBLESLOTS(0);
-
-		// Send the message
-    KE_MSG_SEND(cmd);
-}
-
-static void restore_parameters_after_SUOTA()
-{
-		struct gapc_param_update_cmd* cmd = KE_MSG_ALLOC(GAPC_PARAM_UPDATE_CMD,
-                                                     KE_BUILD_ID(TASK_GAPC, app_connection_idx),
-                                                     TASK_APP,
-                                                     gapc_param_update_cmd);
-
-    cmd->operation = GAPC_UPDATE_PARAMS;
-
-		cmd->intv_min = MS_TO_DOUBLESLOTS(200);
-		cmd->intv_max = MS_TO_DOUBLESLOTS(250);
-		cmd->latency = 4;
-		cmd->time_out = MS_TO_TIMERUNITS(4000);
-		cmd->ce_len_min = MS_TO_DOUBLESLOTS(0);
-		cmd->ce_len_max = MS_TO_DOUBLESLOTS(0);
-
-		// Send the message
-    KE_MSG_SEND(cmd);
-}
-
 void on_suotar_status_change(const uint8_t suotar_event)
 {
     uint8_t dev_id;
@@ -350,15 +310,16 @@ void on_suotar_status_change(const uint8_t suotar_event)
 				}
 
 				on_going_SUOTA_update = 1;
-				//update_parameters_for_SUOTA();
 		}
     else if (suotar_event == SUOTAR_END)
     {
+				// Disable HW Reset functionality of P0_0
+				GPIO_Disable_HW_Reset();
+			
         // Power down SPI Flash
         spi_flash_power_down();
 				
 				on_going_SUOTA_update = 0;
-				//restore_parameters_after_SUOTA();
     }
 }
 #endif
@@ -498,6 +459,9 @@ void user_app_disconnect(struct gapc_disconnect_ind const *param)
 		// Clear CCCD descriptor values upon disconnection
 		acc_cccd = 0;
 		tmp_cccd = 0;
+	
+		// Clear the flag for suota ongoing operation
+		on_going_SUOTA_update = 0;
 	
     // Cancel the parameter update request timer
     if (app_param_update_request_timer_used != EASY_TIMER_INVALID_TIMER)

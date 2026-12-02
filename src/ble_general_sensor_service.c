@@ -341,7 +341,6 @@ void user_app_update_params_rejected(const uint8_t status)
     {
 #if defined(CFG_PRINTF)
 				arch_puts("LL_ERR_LMP_COLLISION detected ... Retrying with SUOTA connection parameters...\r\n");
-			  update_parameters_for_SUOTA();
 #endif
     }
     else

@@ -243,24 +243,6 @@ static void adv_data_update_timer_cb()
     app_adv_data_update_timer_used = app_easy_timer(APP_ADV_DATA_UPDATE_TO, adv_data_update_timer_cb);
 }
 
-/**
- ****************************************************************************************
- * @brief Parameter update request timer callback function.
- ****************************************************************************************
-*/
-static void param_update_request_timer_cb()
-{
-    app_easy_gap_param_update_start(app_connection_idx);
-    app_param_update_request_timer_used = EASY_TIMER_INVALID_TIMER;
-}
-
-void user_app_update_params_rejected(const uint8_t status)
-{
-#if defined(CFG_PRINTF)
-    arch_printf("Conn param update REJECTED by master, status 0x%02X\r\n", status);
-#endif
-}
-
 void user_app_update_params_complete(void)
 {
 #if defined(CFG_PRINTF)
@@ -291,7 +273,6 @@ static void boot_flash_init_power_down(void)
 		GPIO_Disable_HW_Reset();
 	
 		// Initialize interface to SPI flash so we can use it from within the application
-		spi_flash_configure_env(&spi_flash_cfg);
 		spi_initialize(&spi_cfg);
 	
     // Release the SPI flash memory from power down
@@ -306,49 +287,11 @@ static void boot_flash_init_power_down(void)
 #endif // CFG_SPI_FLASH_ENABLE
 
 #if defined(CFG_PRF_SUOTAR)
-static void update_parameters_for_SUOTA()
-{
-		struct gapc_param_update_cmd* cmd = KE_MSG_ALLOC(GAPC_PARAM_UPDATE_CMD,
-                                                     KE_BUILD_ID(TASK_GAPC, app_connection_idx),
-                                                     TASK_APP,
-                                                     gapc_param_update_cmd);
-
-    cmd->operation = GAPC_UPDATE_PARAMS;
-
-		cmd->intv_max = MS_TO_DOUBLESLOTS(10);
-		cmd->intv_min = MS_TO_DOUBLESLOTS(10);
-		cmd->latency = 0;
-		cmd->time_out = MS_TO_TIMERUNITS(1250);
-		cmd->ce_len_min = MS_TO_DOUBLESLOTS(0);
-		cmd->ce_len_max = MS_TO_DOUBLESLOTS(0);
-
-		// Send the message
-    KE_MSG_SEND(cmd);
-}
-
-static void restore_parameters_after_SUOTA()
-{
-		struct gapc_param_update_cmd* cmd = KE_MSG_ALLOC(GAPC_PARAM_UPDATE_CMD,
-                                                     KE_BUILD_ID(TASK_GAPC, app_connection_idx),
-                                                     TASK_APP,
-                                                     gapc_param_update_cmd);
-
-    cmd->operation = GAPC_UPDATE_PARAMS;
-
-		cmd->intv_max = MS_TO_DOUBLESLOTS(200);
-		cmd->intv_min = MS_TO_DOUBLESLOTS(250);
-		cmd->latency = 4;
-		cmd->time_out = MS_TO_TIMERUNITS(4000);
-		cmd->ce_len_min = MS_TO_DOUBLESLOTS(0);
-		cmd->ce_len_max = MS_TO_DOUBLESLOTS(0);
-
-		// Send the message
-    KE_MSG_SEND(cmd);
-}
-
 void on_suotar_status_change(const uint8_t suotar_event)
 {
     uint8_t dev_id;
+	
+		arch_printf("SUOTA Status: %u\r\n", suotar_event);
 	
 		// Disable HW Reset functionality of P0_0
 		GPIO_Disable_HW_Reset();
@@ -364,6 +307,9 @@ void on_suotar_status_change(const uint8_t suotar_event)
 
     // Try to auto-detect the device
     spi_flash_auto_detect(&dev_id);
+	
+		// Disable the SPI flash memory protection (unprotect all sectors)
+    spi_flash_configure_memory_protection(SPI_FLASH_MEM_PROT_NONE);
 
 		if (suotar_event == SUOTAR_START)
 		{
@@ -373,17 +319,47 @@ void on_suotar_status_change(const uint8_t suotar_event)
 						app_param_update_request_timer_used = EASY_TIMER_INVALID_TIMER;
 				}
 
-				update_parameters_for_SUOTA();
+				on_going_SUOTA_update = 1;
 		}
     else if (suotar_event == SUOTAR_END)
     {
+				// Disable HW Reset functionality of P0_0
+				GPIO_Disable_HW_Reset();
+			
         // Power down SPI Flash
         spi_flash_power_down();
-			
-				restore_parameters_after_SUOTA();
+				
+				on_going_SUOTA_update = 0;
     }
 }
 #endif
+
+/**
+ ****************************************************************************************
+ * @brief Parameter update request timer callback function.
+ ****************************************************************************************
+*/
+static void param_update_request_timer_cb()
+{
+    app_easy_gap_param_update_start(app_connection_idx);
+    app_param_update_request_timer_used = EASY_TIMER_INVALID_TIMER;
+}
+
+void user_app_update_params_rejected(const uint8_t status)
+{
+		if (status == LL_ERR_LMP_COLLISION)
+    {
+#if defined(CFG_PRINTF)
+				arch_puts("LL_ERR_LMP_COLLISION detected ... Retrying with SUOTA connection parameters...\r\n");
+#endif
+    }
+    else
+    {
+#if defined(CFG_PRINTF)
+				arch_printf("Conn param update REJECTED by master, status 0x%02X\r\n", status);
+#endif
+    }
+}
 
 void user_app_init(void)
 {
@@ -503,6 +479,9 @@ void user_app_disconnect(struct gapc_disconnect_ind const *param)
 		// Clear CCCD descriptor values upon disconnection
 		acc_cccd = 0;
 		tmp_cccd = 0;
+	
+		// Clear the flag for suota ongoing operation
+		on_going_SUOTA_update = 0;
 	
     // Cancel the parameter update request timer
     if (app_param_update_request_timer_used != EASY_TIMER_INVALID_TIMER)

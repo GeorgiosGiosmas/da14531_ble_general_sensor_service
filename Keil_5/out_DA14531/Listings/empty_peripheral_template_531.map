@@ -3676,11 +3676,14 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
+
+    Total RO  Size (Code + RO Data)                28036 (  27.38kB)
+    Total RW  Size (RW Data + ZI Data)             10640 (  10.39kB)
+    Total ROM Size (Code + RO Data + RW Data)      28048 (  27.39kB)
      24288       2514       2864         12      12248     245141   Grand Totals
      24288       2514       2864         12      12248     245141   ELF Image Totals
      24288       2514       2864         12          0          0   ROM Totals
 
-==============================================================================
 
     Total RO  Size (Code + RO Data)                27152 (  26.52kB)
     Total RW  Size (RW Data + ZI Data)             12260 (  11.97kB)

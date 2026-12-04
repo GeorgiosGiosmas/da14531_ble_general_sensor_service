@@ -114,10 +114,15 @@ const struct attm_desc_128 custs1_att_db[CUSTS1_IDX_NB] =
     [SVC1_IDX_CONTROL_POINT_1_CHAR]      		 = {(uint8_t*)&att_decl_char, ATT_UUID_16_LEN, PERM(RD, ENABLE),
 																								0, 0, NULL},
 
+#if defined(RELEASE_BUILD)																								
     // Control Point 1 Characteristic Value
-    [SVC1_IDX_CONTROL_POINT_1_VAL]       		 = {SVC1_CTRL_POINT_1_UUID_128, ATT_UUID_128_LEN, PERM(RD, ENABLE) | PERM(WR, ENABLE) | PERM(WRITE_REQ, ENABLE),
+    [SVC1_IDX_CONTROL_POINT_1_VAL]       		 = {SVC1_CTRL_POINT_1_UUID_128, ATT_UUID_128_LEN, PERM(RD, UNAUTH) | PERM(WR, UNAUTH) | PERM(WRITE_REQ, ENABLE),
 																								DEF_SVC1_CTRL_POINT_1_CHAR_LEN, 0, NULL},
-
+#else
+		// Control Point 1 Characteristic Value
+    [SVC1_IDX_CONTROL_POINT_1_VAL]       		 = {SVC1_CTRL_POINT_1_UUID_128, ATT_UUID_128_LEN, PERM(RD, ENABLE) | PERM(WR, ENABLE) | PERM(WRITE_REQ, ENABLE),
+																								DEF_SVC1_CTRL_POINT_1_CHAR_LEN, 0, NULL},																						
+#endif
     // Control Point 1 Characteristic User Description
     [SVC1_IDX_CONTROL_POINT_1_USER_DESC] 		 = {(uint8_t*)&att_desc_user_desc, ATT_UUID_16_LEN, PERM(RD, ENABLE),
 																								sizeof(DEF_SVC1_CONTROL_POINT_1_USER_DESC) - 1, sizeof(DEF_SVC1_CONTROL_POINT_1_USER_DESC) - 1,
@@ -127,10 +132,15 @@ const struct attm_desc_128 custs1_att_db[CUSTS1_IDX_NB] =
     [SVC1_IDX_ACCELEROMETER_CHAR]          	 = {(uint8_t*)&att_decl_char, ATT_UUID_16_LEN, PERM(RD, ENABLE),
 																								0, 0, NULL},
 
+#if defined(RELEASE_BUILD)																									
+    // Accelerometer Characteristic Value
+    [SVC1_IDX_ACCELEROMETER_VAL]           	 = {SVC1_ACC_DATA_UUID_128, ATT_UUID_128_LEN, PERM(NTF, ENABLE)|
+																								PERM(RD, UNAUTH), DEF_SVC1_ACC_DATA_CHAR_LEN, 0, NULL},
+#else
     // Accelerometer Characteristic Value
     [SVC1_IDX_ACCELEROMETER_VAL]           	 = {SVC1_ACC_DATA_UUID_128, ATT_UUID_128_LEN, PERM(NTF, ENABLE)|
 																								PERM(RD, ENABLE), DEF_SVC1_ACC_DATA_CHAR_LEN, 0, NULL},
-		
+#endif																								
 		// Accelerometer Characteristic Configuration Descriptor
     [SVC1_IDX_ACCELEROMETER_NTF_CFG]       	 = {(uint8_t*)&att_desc_cfg, ATT_UUID_16_LEN, PERM(RD, ENABLE) | PERM(WR, ENABLE) | PERM(WRITE_REQ, ENABLE),
                                                sizeof(uint16_t), 0, NULL},
@@ -154,10 +164,16 @@ const struct attm_desc_128 custs1_att_db[CUSTS1_IDX_NB] =
     [SVC2_IDX_CONTROL_POINT_2_CHAR]      		 = {(uint8_t*)&att_decl_char, ATT_UUID_16_LEN, PERM(RD, ENABLE),
 																								0, 0, NULL},
 
+#if defined(RELEASE_BUILD)																								
     // Control Point 2 Characteristic Value
-    [SVC2_IDX_CONTROL_POINT_2_VAL]       		 = {SVC2_CTRL_POINT_2_UUID_128, ATT_UUID_128_LEN, PERM(RD, ENABLE) | PERM(WR, ENABLE) | PERM(WRITE_REQ, ENABLE),
+    [SVC2_IDX_CONTROL_POINT_2_VAL]       		 = {SVC2_CTRL_POINT_2_UUID_128, ATT_UUID_128_LEN, PERM(RD, UNAUTH) | PERM(WR, UNAUTH) | PERM(WRITE_REQ, ENABLE),
 																								DEF_SVC2_CTRL_POINT_2_CHAR_LEN, 0, NULL},
-
+#else
+		// Control Point 2 Characteristic Value
+    [SVC2_IDX_CONTROL_POINT_2_VAL]       		 = {SVC2_CTRL_POINT_2_UUID_128, ATT_UUID_128_LEN, PERM(RD, ENABLE) | PERM(WR, ENABLE) | PERM(WRITE_REQ, ENABLE),
+																								DEF_SVC2_CTRL_POINT_2_CHAR_LEN, 0, NULL},																						
+#endif
+																								
     // Control Point 2 Characteristic User Description
     [SVC2_IDX_CONTROL_POINT_2_USER_DESC] 		 = {(uint8_t*)&att_desc_user_desc, ATT_UUID_16_LEN, PERM(RD, ENABLE),
 																								sizeof(DEF_SVC2_CONTROL_POINT_2_USER_DESC) - 1, sizeof(DEF_SVC2_CONTROL_POINT_2_USER_DESC) - 1,
@@ -167,10 +183,15 @@ const struct attm_desc_128 custs1_att_db[CUSTS1_IDX_NB] =
     [SVC2_IDX_TEMPERATURE_CHAR]          		 = {(uint8_t*)&att_decl_char, ATT_UUID_16_LEN, PERM(RD, ENABLE),
 																								0, 0, NULL},
 
+#if defined(RELEASE_BUILD)																								
+    // Temperature Characteristic Value
+    [SVC2_IDX_TEMPERATURE_VAL]           		 = {SVC2_TEMP_VAL_UUID_128, ATT_UUID_128_LEN, PERM(NTF, ENABLE)|
+																								PERM(RD, UNAUTH), DEF_SVC2_TEMPERATURE_VAL_CHAR_LEN, 0, NULL},
+#else
     // Temperature Characteristic Value
     [SVC2_IDX_TEMPERATURE_VAL]           		 = {SVC2_TEMP_VAL_UUID_128, ATT_UUID_128_LEN, PERM(NTF, ENABLE)|
 																								PERM(RD, ENABLE), DEF_SVC2_TEMPERATURE_VAL_CHAR_LEN, 0, NULL},
-		
+#endif																								
 		// Temperature Characteristic Configuration Descriptor
     [SVC2_IDX_TEMPERATURE_NTF_CFG]       		 = {(uint8_t*)&att_desc_cfg, ATT_UUID_16_LEN, PERM(RD, ENABLE) | PERM(WR, ENABLE) | PERM(WRITE_REQ, ENABLE),
                                                 sizeof(uint16_t), 0, NULL},
@@ -186,7 +207,7 @@ const struct attm_desc_128 custs1_att_db[CUSTS1_IDX_NB] =
 																								(uint8_t *) DEF_SVC2_TEMPERATURE_VAL_USER_DESC},
 																						
 		/*************************
-     * Service 2 configuration
+     * Service 3 configuration
      *************************
      */
 																								

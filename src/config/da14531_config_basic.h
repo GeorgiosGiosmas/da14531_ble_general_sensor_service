@@ -49,12 +49,20 @@
 /****************************************************************************************************************/
 /* Enables the BLE security functionality in TASK_APP. If not defined BLE security related code is compiled out.*/
 /****************************************************************************************************************/
-#undef CFG_APP_SECURITY
+#if defined(RELEASE_BUILD)
+#define CFG_APP_SECURITY
+#else
+#undef  CFG_APP_SECURITY
+#endif
 
 /****************************************************************************************************************/
 /* Enables WatchDog timer.                                                                                      */
 /****************************************************************************************************************/
+#if defined(RELEASE_BUILD)
 #define CFG_WDOG
+#else
+#undef CFG_WDOG
+#endif
 
 /****************************************************************************************************************/
 /* Determines maximum concurrent connections supported by application. It configures the heap memory allocated  */
@@ -75,14 +83,23 @@
 /*      -   Enables Debug module and sets code execution in breakpoint in Hardfault and NMI (Watchdog) handlers.*/
 /*          It allows developer to hot attach debugger and get debug information                                */
 /****************************************************************************************************************/
+#if defined(RELEASE_BUILD)
 #undef CFG_DEVELOPMENT_DEBUG
+#else
+#define CFG_DEVELOPMENT_DEBUG
+#endif
 
 /****************************************************************************************************************/
 /* UART Console Print. If CFG_PRINTF is defined, serial interface logging mechanism will be enabled.            */
 /* If CFG_PRINTF_UART2 is defined, then serial interface logging mechanism is implented using UART2, else UART1 */
 /* will be used.                                                                                                */
 /****************************************************************************************************************/
+#if defined(RELEASE_BUILD)
+#undef CFG_PRINTF
+#else
 #define CFG_PRINTF
+#endif
+
 #ifdef CFG_PRINTF
     #define CFG_PRINTF_UART2
 #endif
@@ -103,6 +120,35 @@
 #undef CFG_I2C_EEPROM_ENABLE
 
 /****************************************************************************************************************/
+/* Enables the SPI flash memory extensions feature. When enabled, the DA14531 controls, through a dedicated     */
+/* GPIO, the activation/deactivation of the SPI flash memory device. This feature is mainly used when the       */
+/* DA14531 is in boost mode and the SPI flash memory is supplied by VBAT_H (VBAT_L is the input voltage and the */
+/* DCDC converter generates a programmable output voltage at VBAT_H). In boost mode the DCDC converter has a    */
+/* limit of 50uA in VBAT_H during the DA14531 power-up. Due to this limitation some SPI flash memories may fail */
+/* to start-up for certain values of VBAT_L. Therefore, their power voltage must be externally controlled using */
+/* the SPI flash memory extensions feature. Refer to SDK6 documentation for further details.                    */
+/****************************************************************************************************************/
+#undef CFG_SPI_FLASH_EXTENSIONS
+
+/****************************************************************************************************************/
+/* The GPIO pin may be directly connected to a capacitor. If the pin status changes, the capacitor may be       */
+/* discharged abruptly through the GPIO pin. If the macro is defined, the pull-down resistor will be enabled    */
+/* first before enabling the pin push-pull operation.                                                           */
+/* Note: The feature is used in the CFG_SPI_FLASH_EXTENSIONS context when the dedicated pin is connected        */
+/* directly to the SPI flash memory voltage input.                                                              */
+/****************************************************************************************************************/
+#undef CFG_SPI_FLASH_CAP_SLOW_DISCHARGE
+
+/****************************************************************************************************************/
+/* The GPIO pin may be directly connected to a capacitor. If the pin status changes abruptly, the GPIO pin may  */
+/* be stressed since a large current may flow through the pin to charge the capacitor. Therefore, initially the */
+/* internal pull-up resistor will be enabled.                                                                   */
+/* Note: The feature is used in the CFG_SPI_FLASH_EXTENSIONS context when the dedicated pin is connected        */
+/* directly to the SPI flash memory voltage input.                                                              */
+/****************************************************************************************************************/
+#undef CFG_SPI_FLASH_CAP_SLOW_CHARGE
+
+/****************************************************************************************************************/
 /* Enables/Disables the DMA Support for the following interfaces:                                               */
 /*     - UART                                                                                                   */
 /*     - SPI                                                                                                    */
@@ -121,37 +167,35 @@
 #undef CFG_POWER_MODE_BYPASS
 
 /****************************************************************************************************************/
+/* Enable extra wait time after release from Ultra Deep Power-Down (UDPD). Mainly required for some of the      */
+/* Renesas SPI flash memories which support the UDPD command.                                                   */
+/****************************************************************************************************************/
+#undef CFG_SPI_FLASH_ADESTO_UDPD
+
+/****************************************************************************************************************/
 /* Control the memory protection feature of the SPI flash chip through its Status Register 1.                   */
 /****************************************************************************************************************/
 #define CFG_SPI_FLASH_MEM_PROTECT_USING_STATUS_REG1
 
 /****************************************************************************************************************/
-/* Enables the SPI flash memory extensions feature. When enabled, the DA14531 controls, through a dedicated     */
-/* GPIO, the activation/deactivation of the SPI flash memory device. This feature is mainly used when the       */
-/* DA14531 is in boost mode and the SPI flash memory is supplied by VBAT_H (VBAT_L is the input voltage and the */
-/* DCDC converter generates a programmable output voltage at VBAT_H). In boost mode the DCDC converter has a    */
-/* limit of 50uA in VBAT_H during the DA14531 power-up. Due to this limitation some SPI flash memories may fail */
-/* to start-up for certain values of VBAT_L. Therefore, their power voltage must be externally controlled using */
-/* the SPI flash memory extensions feature. Refer to SDK6 documentation for further details.                    */
+/* Control the secure storage feature                                                                           */
 /****************************************************************************************************************/
-#undef CFG_SPI_FLASH_EXTENSIONS
+#if defined(RELEASE_BUILD)
+#undef CFG_SECURE_DATA_STORAGE
+#endif
 
 /****************************************************************************************************************/
-/* The GPIO pin may be directly connected to a capacitor. If the pin status changes, the capacitor may be       */
-/* discharged abruptly through the GPIO pin. If the macro is defined, the pull-down resistor will be enabled    */
-/* first before enabling the pin push-pull operation.                                                           */
-/* Note: The feature is used in the CFG_SPI_FLASH_EXTENSIONS context when the dedicated pin is connected        */
-/* directly to the SPI flash memory voltage input.                                                              */
+/* Use AES API.                                                                                                 */
 /****************************************************************************************************************/
-#define CFG_SPI_FLASH_CAP_SLOW_DISCHARGE
+#if defined(RELEASE_BUILD)
+#undef CFG_USE_AES
+#endif
 
 /****************************************************************************************************************/
-/* The GPIO pin may be directly connected to a capacitor. If the pin status changes abruptly, the GPIO pin may  */
-/* be stressed since a large current may flow through the pin to charge the capacitor. Therefore, initially the */
-/* internal pull-up resistor will be enabled.                                                                   */
-/* Note: The feature is used in the CFG_SPI_FLASH_EXTENSIONS context when the dedicated pin is connected        */
-/* directly to the SPI flash memory voltage input.                                                              */
+/* Use AES software decryption if CFG_USE_AES is defined.                                                       */
 /****************************************************************************************************************/
-#define CFG_SPI_FLASH_CAP_SLOW_CHARGE
+#if defined(RELEASE_BUILD)
+#undef CFG_AES_DECRYPT
+#endif
 
 #endif // _DA14531_CONFIG_BASIC_H_

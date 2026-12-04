@@ -52,6 +52,7 @@
 #include "user_custs1_def.h"
 #include "co_bt.h"
 #include "app.h"
+#include "custom_common.h"
 #if defined(CFG_PRINTF)
 #include "arch_console.h"
 #endif
@@ -61,7 +62,16 @@
 #include "user_periph_setup.h"
 #if defined(CFG_PRF_SUOTAR)
 #include "app_suotar.h"
-#include "custom_common.h"
+#endif
+#if (BLE_APP_SEC)
+#include "app_prf_perm_types.h"
+#include "app_easy_security.h"
+#include "app_security.h"
+#include "app_easy_storage.h"
+#include "app_bond_db.h"
+#endif
+#if (SECURE_DATA_STORAGE)
+#include "app_easy_crypto.h"
 #endif
 
 extern const i2c_cfg_t i2c_cfg_ADXL345;
@@ -101,7 +111,7 @@ uint8_t stored_adv_data_len                     __SECTION_ZERO("retention_mem_ar
 uint8_t stored_scan_rsp_data_len                __SECTION_ZERO("retention_mem_area0"); //@RETENTION MEMORY
 uint8_t stored_adv_data[ADV_DATA_LEN]           __SECTION_ZERO("retention_mem_area0"); //@RETENTION MEMORY
 uint8_t stored_scan_rsp_data[SCAN_RSP_DATA_LEN] __SECTION_ZERO("retention_mem_area0"); //@RETENTION MEMORY
-uint8_t on_going_SUOTA_update										__SECTION_ZERO("retention_mem_area0"); //@RETENTION MEMORY
+uint8_t on_going_SUOTA_update                   __SECTION_ZERO("retention_mem_area0"); //@RETENTION MEMORY
 extern timer_hnd adxl345_initiate_timer;      			  
 extern timer_hnd mcp9808_initiate_timer;  
 extern timer_hnd adxl345_capture_timer;      			  
@@ -355,11 +365,6 @@ void user_app_init(void)
 {
     app_param_update_request_timer_used = EASY_TIMER_INVALID_TIMER;
 
-#if defined(CFG_SPI_FLASH_ENABLE)
-		// Make sure the flash is put to sleep when booting
-    boot_flash_init_power_down();
-#endif
-
     // Initialize Manufacturer Specific Data
     mnf_data_init();
 
@@ -378,6 +383,22 @@ void user_app_init(void)
 #if defined(CFG_PRINTF)
 		arch_puts("App Initialized\r\n");
 #endif
+
+#if (SECURE_DATA_STORAGE)
+    // Enable the aes enviroment
+    app_easy_aes_crypto_init();
+#endif
+
+#if (BLE_APP_SEC)
+    // Fetch bond data from the external memory
+    app_easy_security_bdb_init();
+#endif // (BLE_APP_SEC)
+
+#if defined(CFG_SPI_FLASH_ENABLE)
+		// Make sure the flash is put to sleep when booting
+    boot_flash_init_power_down();
+#endif
+
 }
 
 void user_app_adv_start(void)
@@ -538,6 +559,16 @@ void user_app_disconnect(struct gapc_disconnect_ind const *param)
     user_app_adv_start();
 }
 
+void user_app_on_set_dev_config_complete( void )
+{
+#if (BLE_APP_SEC)
+    // Set service security requirements prior the database creation
+    app_set_prf_srv_perm(TASK_ID_CUSTS1, APP_CUSTS1_SEC_REQ);
+	  app_set_prf_srv_perm(TASK_ID_SUOTAR, APP_SUOTA_SEC_REQ);
+#endif // BLE_APP_SEC
+    default_app_on_set_dev_config_complete();
+}
+
 #include "user_version.h"
 void user_app_on_db_init_complete(void)
 {
@@ -569,6 +600,73 @@ void user_app_on_db_init_complete(void)
     default_app_on_db_init_complete();
 }
 
+#if (BLE_APP_SEC)
+void user_app_bdb_init()
+{
+#if defined(CFG_SPI_FLASH_ENABLE)
+		// Disable HW Reset functionality of P0_0
+		GPIO_Disable_HW_Reset();
+		
+		spi_flash_configure_env(&spi_flash_cfg);
+		spi_initialize(&spi_cfg);
+#else
+		// EEPROM Initialization
+#endif
+	
+		default_app_bdb_init();
+	
+#if defined(CFG_SPI_FLASH_ENABLE)
+		// Make sure the flash is put to sleep when booting
+    boot_flash_init_power_down();
+#endif
+	
+}
+
+void user_app_bdb_add_entry(struct app_sec_bond_data_env_tag *data)
+{
+#if defined(CFG_SPI_FLASH_ENABLE)
+		// Disable HW Reset functionality of P0_0
+		GPIO_Disable_HW_Reset();
+		
+		spi_flash_configure_env(&spi_flash_cfg);
+		spi_initialize(&spi_cfg);
+#else
+		// EEPROM Initialization
+#endif
+		
+		default_app_bdb_add_entry(data);
+	
+#if defined(CFG_SPI_FLASH_ENABLE)
+		// Make sure the flash is put to sleep when booting
+    boot_flash_init_power_down();
+#endif
+	
+}
+
+bool user_app_bdb_erase(void)
+{
+	
+#if defined(CFG_SPI_FLASH_ENABLE)
+		// Disable HW Reset functionality of P0_0
+		GPIO_Disable_HW_Reset();
+		
+		spi_flash_configure_env(&spi_flash_cfg);
+		spi_initialize(&spi_cfg);
+#else
+		// EEPROM Initialization
+#endif
+	
+		bool ret = default_app_bdb_erase();;
+		
+#if defined(CFG_SPI_FLASH_ENABLE)
+		// Make sure the flash is put to sleep when booting
+    boot_flash_init_power_down();
+#endif
+	
+		return ret;
+	
+}
+#endif // BLE_APP_SEC
 
 void user_catch_rest_hndl(ke_msg_id_t const msgid,
                           void const *param,

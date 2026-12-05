@@ -68,7 +68,7 @@ typedef struct{
 	uint8_t 	i2c_abort_code;
 	uint16_t	i2c_rec_cnt;
 	uint16_t 	acc_ccc;
-	uint16_t 	tmp_acc;
+	uint16_t 	tmp_ccc;
 	int8_t 		last_rssi;
 	uint8_t		i2c_err_cnt;
 }diagnostic_char_t;

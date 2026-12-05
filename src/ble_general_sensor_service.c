@@ -53,6 +53,7 @@
 #include "co_bt.h"
 #include "app.h"
 #include "custom_common.h"
+#include "user_version.h"
 #if defined(CFG_PRINTF)
 #include "arch_console.h"
 #endif
@@ -127,7 +128,7 @@ uint16_t tmp_cccd																__SECTION_ZERO("retention_mem_area0"); //@RETEN
 
 void reset_indication(uint16_t reset_stat)
 {
-    diagnostic_data.reset_cause = reset_stat;
+    diagnostic_data.reset_cause = (uint8_t)reset_stat;
 }
 
 /**
@@ -290,8 +291,6 @@ static void boot_flash_init_power_down(void)
 void on_suotar_status_change(const uint8_t suotar_event)
 {
     uint8_t dev_id;
-	
-		arch_printf("SUOTA Status: %u\r\n", suotar_event);
 	
 		// Disable HW Reset functionality of P0_0
 		GPIO_Disable_HW_Reset();
@@ -480,9 +479,13 @@ void user_app_disconnect(struct gapc_disconnect_ind const *param)
 		acc_cccd = 0;
 		tmp_cccd = 0;
 	
-		// Clear the flag for suota ongoing operation
+		// Clear the flag for suota ongoing operation and Power Down FLASH
+		if (on_going_SUOTA_update)
+				spi_flash_power_down(); 
+				
 		on_going_SUOTA_update = 0;
-	
+
+
     // Cancel the parameter update request timer
     if (app_param_update_request_timer_used != EASY_TIMER_INVALID_TIMER)
     {
@@ -569,7 +572,6 @@ void user_app_on_set_dev_config_complete( void )
     default_app_on_set_dev_config_complete();
 }
 
-#include "user_version.h"
 void user_app_on_db_init_complete(void)
 {
     /* Set the correct application version number in DISS 
@@ -617,7 +619,7 @@ void user_app_bdb_init()
 	
 #if defined(CFG_SPI_FLASH_ENABLE)
 		// Make sure the flash is put to sleep when booting
-    boot_flash_init_power_down();
+    spi_flash_power_down();
 #endif
 	
 }
@@ -638,7 +640,7 @@ void user_app_bdb_add_entry(struct app_sec_bond_data_env_tag *data)
 	
 #if defined(CFG_SPI_FLASH_ENABLE)
 		// Make sure the flash is put to sleep when booting
-    boot_flash_init_power_down();
+    spi_flash_power_down();
 #endif
 	
 }
@@ -660,7 +662,7 @@ bool user_app_bdb_erase(void)
 		
 #if defined(CFG_SPI_FLASH_ENABLE)
 		// Make sure the flash is put to sleep when booting
-    boot_flash_init_power_down();
+    spi_flash_power_down();
 #endif
 	
 		return ret;
@@ -739,7 +741,7 @@ void user_catch_rest_hndl(ke_msg_id_t const msgid,
 										// Read the CCCD value for the Temperature
 										tmp_cccd = co_read16p(&msg_param->value[0]);
 										
-										diagnostic_data.tmp_acc = tmp_cccd;
+										diagnostic_data.tmp_ccc = tmp_cccd;
 										
 										if (tmp_cccd == PRF_CLI_START_NTF)              /* 0x0001 */
 										{

@@ -97,7 +97,7 @@
 /* Custom heap sizes                                                                                            */
 /****************************************************************************************************************/
 #define DB_HEAP_SZ 								 (2300)
-#define ENV_HEAP_SZ             	 (1500)
+#define ENV_HEAP_SZ             	 (2000)
 #define MSG_HEAP_SZ                (1000)
 #define NON_RET_HEAP_SZ            (1000)
 

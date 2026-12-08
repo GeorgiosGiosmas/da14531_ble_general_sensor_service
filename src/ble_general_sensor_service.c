@@ -611,6 +611,9 @@ void user_app_bdb_init()
 		
 		spi_flash_configure_env(&spi_flash_cfg);
 		spi_initialize(&spi_cfg);
+	
+		// Release the SPI flash memory from power down
+    spi_flash_release_from_power_down();
 #else
 		// EEPROM Initialization
 #endif
@@ -632,6 +635,9 @@ void user_app_bdb_add_entry(struct app_sec_bond_data_env_tag *data)
 		
 		spi_flash_configure_env(&spi_flash_cfg);
 		spi_initialize(&spi_cfg);
+	
+		// Release the SPI flash memory from power down
+    spi_flash_release_from_power_down();
 #else
 		// EEPROM Initialization
 #endif
@@ -654,6 +660,9 @@ bool user_app_bdb_erase(void)
 		
 		spi_flash_configure_env(&spi_flash_cfg);
 		spi_initialize(&spi_cfg);
+	
+		// Release the SPI flash memory from power down
+    spi_flash_release_from_power_down();
 #else
 		// EEPROM Initialization
 #endif

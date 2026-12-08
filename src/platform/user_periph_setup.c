@@ -222,7 +222,7 @@ void periph_init(void)
 #if defined (__DA14531__)
 		//SetBits16(SYS_CTRL_REG, DEBUGGER_ENABLE, 0);
 	
-		syscntl_dcdc_turn_on_in_boost(SYSCNTL_DCDC_LEVEL_3V0);
+		syscntl_dcdc_turn_on_in_buck(SYSCNTL_DCDC_LEVEL_1V2);
 #else
     // Power up peripherals' power domain
     SetBits16(PMU_CTRL_REG, PERIPH_SLEEP, 0);

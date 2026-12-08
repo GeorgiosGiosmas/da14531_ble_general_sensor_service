@@ -383,14 +383,6 @@ throughput from a run that ends before the instant arrives.
 
 ## Power
 
-| | µA |
-|---|---|
-| ADXL345 breakout, on-board LDO quiescent | 83 |
-| UART / `CFG_PRINTF` | ~15 |
-| DA14531 extended sleep | ~1 (For some reason it is increased)!|
-| MCP9808 (shutdown) | ~0 |
-| **Advertising, sensors powered down** | **99** |
-| Connected, both chains + 1 Hz RSSI (average)| 137 |
 
 ### Advertising
 ![advertising](images/advertising.png)
@@ -432,8 +424,6 @@ four-component version than either bank.
 
 ## Known gaps
 
-Deliberate, and written down rather than hidden.
-
 **Service Changed is not persisted.** SDK6 has no `default_app_on_svc_changed_cfg_ind`,
 and adding one means extending the bond record format. A bonded client that cached
 handles before an update may use stale ones. Mitigated by clients discovering rather than
@@ -448,16 +438,10 @@ before a reboot that might never happen.
 drop-in reusable. They started from the SDK's own example drivers and kept that shape.
 The cleaner form returns status codes and passes data by reference.
 
-**SPI flash acquisition happens in four places** with slightly different preambles. One
-acquire/release pair owning the reset pin, the environment, initialisation and power-down
-would retire a whole class of bug.
 
 **Heap sizes clear the linker rather than reflect a measurement** with security and SUOTA
 both on. Measuring requires `CFG_USE_HEAP_LOG`, which requires `CFG_DEVELOPMENT_DEBUG`,
 which costs 2264 bytes the release build does not have.
-
-**Service 3's UUID has a one-nibble typo** — byte 7 is `0x8` where the other two services
-have `0x8f`. Valid, inconsistent, and now effectively frozen because bonds exist.
 
 **Diagnostics are readable without pairing.** A deliberate trade, listed so that it reads
 as a decision.
